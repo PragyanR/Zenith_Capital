@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { nav, site } from "@/content/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${site.url}/` }];
+  return [{ url: `${site.url}/` }, ...nav.map((n) => ({ url: `${site.url}${n.href}` }))];
 }

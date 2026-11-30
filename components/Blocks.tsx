@@ -1,62 +1,99 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { alumniFirms, mandate, pods, process } from "@/content/fund";
+import { alumniFirms, mandate, pods, process, roles } from "@/content/fund";
+import { site } from "@/content/site";
 
-/* ---------- Headings ---------- */
+/* ---------- Page header with landscape banner ---------- */
 
-export function PageHeader({ eyebrow, title, lede }: { eyebrow: string; title: string; lede?: string }) {
+export function PageBanner({
+  eyebrow,
+  title,
+  lede,
+  image,
+  aspect = "3 / 1",
+  position = "50% 50%",
+}: {
+  eyebrow: string;
+  title: string;
+  lede?: React.ReactNode;
+  image: StaticImageData;
+  aspect?: string;
+  position?: string;
+}) {
   return (
-    <section className="border-b border-rule">
-      <div className="wrap pb-16 pt-14 md:pb-24 md:pt-24">
-        <p className="eyebrow rise">
-          {eyebrow}
-        </p>
-        <h1 className="display rise mt-5 max-w-4xl" style={{ ["--d" as string]: "60ms" }}>
-          {title}
-        </h1>
+    <section className="wrap pt-10 md:pt-14">
+      <div className="art rise relative w-full" style={{ aspectRatio: aspect, minHeight: 200 }}>
+        <Image
+          src={image}
+          alt=""
+          fill
+          priority
+          placeholder="blur"
+          sizes="(min-width: 1440px) 1312px, 100vw"
+          className="object-cover"
+          style={{ objectPosition: position }}
+        />
+      </div>
+      <div className="grid gap-6 pt-10 md:grid-cols-12 md:gap-8 md:pt-14">
+        <div className="md:col-span-7">
+          <p className="eyebrow rise" style={{ ["--d" as string]: "60ms" }}>{eyebrow}</p>
+          <h1 className="page-title rise mt-4" style={{ ["--d" as string]: "100ms" }}>{title}</h1>
+        </div>
         {lede && (
-          <p className="lede rise mt-7 max-w-2xl" style={{ ["--d" as string]: "120ms" }}>
+          <div className="lede rise md:col-span-5 md:self-end" style={{ ["--d" as string]: "160ms" }}>
             {lede}
-          </p>
+          </div>
         )}
       </div>
     </section>
   );
 }
 
-export function SectionHead({
-  index,
-  eyebrow,
-  title,
+export function SectionHead({ eyebrow, title, children }: { eyebrow: string; title: string; children?: React.ReactNode }) {
+  return (
+    <div className="grid gap-5 md:grid-cols-12 md:gap-8" data-reveal>
+      <div className="md:col-span-7">
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="h2 mt-4">{title}</h2>
+      </div>
+      {children && <div className="text-[17px] leading-relaxed text-muted md:col-span-5 md:self-end">{children}</div>}
+    </div>
+  );
+}
+
+/* ---------- Accordion row (native details/summary: keyboard and screen reader accessible) ---------- */
+
+export function Accordion({
+  summary,
   children,
-  light = false,
+  id,
+  open = false,
 }: {
-  index?: string;
-  eyebrow: string;
-  title: string;
-  children?: React.ReactNode;
-  light?: boolean;
+  summary: React.ReactNode;
+  children: React.ReactNode;
+  id?: string;
+  open?: boolean;
 }) {
   return (
-    <div className="grid gap-6 md:grid-cols-12" data-reveal>
-      <div className="md:col-span-4">
-        <p className={`eyebrow ${light ? "eyebrow-light" : ""}`}>
-          {index && <span className="num mr-3 font-medium opacity-70">{index}</span>}
-          {eyebrow}
-        </p>
-      </div>
-      <div className="md:col-span-8">
-        <h2 className="h2">{title}</h2>
-        {children && <div className={`mt-5 max-w-2xl text-[17px] leading-relaxed ${light ? "text-white/65" : "text-muted"}`}>{children}</div>}
-      </div>
-    </div>
+    <details id={id} open={open} className="group border-b border-rule">
+      <summary className="flex items-center gap-6 py-6 md:py-7">
+        <div className="min-w-0 flex-1">{summary}</div>
+        <span aria-hidden className="toggle" />
+      </summary>
+      <div className="pb-8">{children}</div>
+    </details>
   );
 }
 
 /* ---------- Allocation ---------- */
 
-export function AllocationBar({ height = 14 }: { height?: number }) {
+export function AllocationBar({ height = 18 }: { height?: number }) {
   return (
-    <div className="flex w-full gap-[3px]" role="img" aria-label={pods.map((p) => `${p.name} ${p.target}%`).join(", ")}>
+    <div
+      className="flex w-full gap-[4px] overflow-hidden rounded-[6px]"
+      role="img"
+      aria-label={`Target allocation: ${pods.map((p) => `${p.name} ${p.target}%`).join(", ")}`}
+    >
       {pods.map((p, i) => (
         <div
           key={p.id}
@@ -68,190 +105,285 @@ export function AllocationBar({ height = 14 }: { height?: number }) {
   );
 }
 
-/** Fund factsheet card used in the home hero. */
-export function Factsheet() {
-  return (
-    <div className="border border-rule bg-white shadow-[0_1px_0_rgba(13,23,38,0.04),0_24px_48px_-24px_rgba(13,23,38,0.18)]">
-      <div className="flex items-baseline justify-between border-b border-rule px-6 py-4">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">Target allocation</p>
-        <p className="num text-[12px] text-faint">Strategic mandate</p>
-      </div>
-      <div className="px-6 pb-2 pt-6">
-        <AllocationBar />
-      </div>
-      <table className="w-full text-left text-[14.5px]">
-        <caption className="sr-only">Target allocation by strategy pod</caption>
-        <thead>
-          <tr className="text-[11px] uppercase tracking-[0.14em] text-faint">
-            <th scope="col" className="px-6 pb-2 pt-4 font-semibold">Pod</th>
-            <th scope="col" className="hidden pb-2 pt-4 font-semibold sm:table-cell">Horizon</th>
-            <th scope="col" className="px-6 pb-2 pt-4 text-right font-semibold">Target</th>
-          </tr>
-        </thead>
-        <tbody>
-          {pods.map((p) => (
-            <tr key={p.id} className="border-t border-rule">
-              <th scope="row" className="px-6 py-3.5 font-medium text-ink">
-                <span className="inline-flex items-center gap-3">
-                  <span aria-hidden className="inline-block h-2.5 w-2.5" style={{ background: p.color }} />
-                  {p.name}
-                </span>
-              </th>
-              <td className="hidden py-3.5 text-muted sm:table-cell">{p.horizon}</td>
-              <td className="num px-6 py-3.5 text-right text-ink">{p.target}%</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="border-t border-rule bg-paper px-6 py-3.5 text-[12.5px] leading-snug text-muted">
-        Allocations move up to ±10% from target based on pod performance.
-      </p>
-    </div>
-  );
+function Swatch({ color }: { color: string }) {
+  return <span aria-hidden className="inline-block h-3 w-3 shrink-0 rounded-[3px]" style={{ background: color }} />;
 }
 
-/* ---------- Pods ---------- */
-
-export function PodGrid({ detailed = false }: { detailed?: boolean }) {
+/** Compact list of pods with target weights, used as the homepage preview. */
+export function AllocationSummary() {
   return (
-    <div className="grid gap-px border-y border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
-      {pods.map((p, i) => (
-        <article
-          key={p.id}
-          id={p.id}
-          data-reveal="inner"
-          style={{ ["--d" as string]: `${i * 80}ms` }}
-          className="relative flex flex-col bg-white px-0 py-9 sm:px-7"
-        >
-          <span aria-hidden className="absolute left-0 top-0 h-[3px] w-14 sm:left-7" style={{ background: p.color }} />
-          <div className="flex items-baseline justify-between gap-4">
-            <span className="num text-[13px] text-faint">0{i + 1}</span>
-            <span className="text-right text-[12px] font-medium uppercase tracking-[0.1em] text-faint">{p.horizon}</span>
-          </div>
-          <p className="figure mt-8 text-[56px] font-normal leading-none text-ink">
-            {p.target}
-            <span className="text-[28px] text-faint">%</span>
-          </p>
-          <h3 className="mt-6 text-[24px]">{p.name}</h3>
-          <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{detailed ? p.detail : p.summary}</p>
-          {detailed && <div aria-hidden className="min-h-6 flex-1" />}
-          {detailed && (
-            <ul className="space-y-2 border-t border-rule pt-5 text-[14px] text-text">
-              {p.instruments.map((x) => (
-                <li key={x} className="flex gap-3">
-                  <span aria-hidden className="mt-[11px] h-px w-3 shrink-0 bg-faint" />
-                  {x}
-                </li>
-              ))}
-            </ul>
-          )}
-        </article>
-      ))}
-    </div>
-  );
-}
-
-/* ---------- Risk mandate ---------- */
-
-export function MandateList({ light = false }: { light?: boolean }) {
-  return (
-    <dl className={`grid gap-px sm:grid-cols-2 lg:grid-cols-5 ${light ? "bg-white/10" : "bg-rule"}`}>
-      {mandate.map((m, i) => (
-        <div
-          key={m.title}
-          data-reveal="inner"
-          style={{ ["--d" as string]: `${i * 70}ms` }}
-          className={`flex flex-col p-7 ${light ? "bg-navy-deep" : "bg-paper"}`}
-        >
-          <dt className="order-2 mt-5">
-            <span className={`block text-[13px] font-semibold uppercase tracking-[0.12em] ${light ? "text-white" : "text-ink"}`}>
-              {m.title}
-            </span>
-          </dt>
-          <dd className={`figure order-1 text-[34px] leading-none ${light ? "text-white" : "text-ink"}`}>{m.figure}</dd>
-          <dd className={`order-3 mt-3 text-[14.5px] leading-relaxed ${light ? "text-white/60" : "text-muted"}`}>{m.body}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-/* ---------- Process ---------- */
-
-export function ProcessSteps() {
-  return (
-    <ol className="grid gap-0 md:grid-cols-5">
-      {process.map((s, i) => (
-        <li
-          key={s.step}
-          data-reveal
-          style={{ ["--d" as string]: `${i * 80}ms` }}
-          className="relative border-l border-rule py-2 pb-10 pl-7 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pr-6 md:pt-8"
-        >
-          <span
-            aria-hidden
-            className="absolute -left-[5px] top-3 h-[9px] w-[9px] rounded-full border border-maroon bg-paper md:-top-[5px] md:left-0"
-          />
-          <p className="num text-[13px] text-maroon">{s.step}</p>
-          <h3 className="mt-2 text-[21px]">{s.title}</h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.body}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/* ---------- Alumni ---------- */
-
-export function AlumniWall() {
-  return (
-    <ul className="grid grid-cols-2 border-l border-t border-rule sm:grid-cols-4">
-      {alumniFirms.map((f) => (
-        <li
-          key={f}
-          className="flex min-h-[92px] items-center justify-center border-b border-r border-rule px-4 text-center font-serif text-[18px] text-muted transition-colors hover:bg-white hover:text-ink md:min-h-[108px] md:text-[21px]"
-        >
-          {f}
+    <ul className="border-t border-rule">
+      {pods.map((p) => (
+        <li key={p.id} className="flex items-baseline justify-between gap-6 border-b border-rule py-4">
+          <span className="inline-flex items-center gap-3 font-serif text-[26px] text-blue md:text-[30px]">
+            <Swatch color={p.color} />
+            {p.name}
+          </span>
+          <span className="figure text-[26px] md:text-[30px]">{p.target}%</span>
         </li>
       ))}
     </ul>
   );
 }
 
-/* ---------- Call to action ---------- */
+/** Each strategy pod as an expandable row: horizon, instruments and research method. */
+export function PodAccordion() {
+  return (
+    <div className="border-t border-rule">
+      {pods.map((p) => (
+        <Accordion
+          key={p.id}
+          id={p.id}
+          summary={
+            <div className="flex items-baseline justify-between gap-6">
+              <span className="inline-flex items-center gap-3">
+                <Swatch color={p.color} />
+                <span className="font-serif text-[28px] leading-tight text-blue md:text-[36px]">{p.name}</span>
+              </span>
+              <span className="figure text-[28px] md:text-[36px]">{p.target}%</span>
+            </div>
+          }
+        >
+          <div className="grid gap-8 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <p className="text-[17px] leading-relaxed text-text">{p.summary}</p>
+              <p className="mt-4 text-[16px] leading-relaxed text-muted">{p.detail}</p>
+            </div>
+            <dl className="grid gap-5 text-[15px] md:col-span-5">
+              <div>
+                <dt className="eyebrow !text-[12px]">Horizon</dt>
+                <dd className="mt-1 text-text">{p.horizon}</dd>
+              </div>
+              <div>
+                <dt className="eyebrow !text-[12px]">Instruments and Method</dt>
+                <dd className="mt-1">
+                  <ul className="space-y-1.5 text-text">
+                    {p.instruments.map((x) => (
+                      <li key={x} className="flex gap-3">
+                        <span aria-hidden className="mt-[12px] h-px w-3 shrink-0 bg-blue" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow !text-[12px]">Target Weight</dt>
+                <dd className="mt-1 text-text">{p.target}% of the portfolio, ±10 points with performance</dd>
+              </div>
+            </dl>
+          </div>
+        </Accordion>
+      ))}
+    </div>
+  );
+}
 
-export function CtaBand({
+/* ---------- Risk controls ---------- */
+
+/** The five mandatory controls as large figures; each expands to its precise definition. */
+export function RiskFigures() {
+  return (
+    <div className="grid gap-x-[var(--gap)] sm:grid-cols-2 lg:grid-cols-3">
+      {mandate.map((m) => (
+        <details key={m.title} className="group border-t border-rule">
+          <summary className="flex items-start justify-between gap-4 pb-6 pt-7">
+            <span>
+              <span className="figure block text-[48px] leading-none md:text-[60px]">{m.figure}</span>
+              <span className="mt-3 block text-[15px] font-medium text-text">
+                {m.title}
+              </span>
+            </span>
+            <span aria-hidden className="toggle mt-2" />
+          </summary>
+          <p className="-mt-2 pb-7 text-[15.5px] leading-relaxed text-muted">{m.body}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- Process timeline ---------- */
+
+export function ProcessTimeline() {
+  return (
+    <ol className="grid md:grid-cols-5 md:gap-[var(--gap)]">
+      {process.map((s, i) => (
+        <li
+          key={s.step}
+          data-reveal
+          style={{ ["--d" as string]: `${i * 80}ms` }}
+          className="relative border-l border-blue/30 pb-10 pl-8 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pt-10"
+        >
+          <span
+            aria-hidden
+            className="absolute -left-[7px] top-1 h-[13px] w-[13px] rounded-full border-2 border-blue bg-cream md:-top-[7px] md:left-0"
+          />
+          <p className="figure text-[40px] leading-none md:text-[48px]">{s.step}</p>
+          <h3 className="mt-4 text-[26px] leading-tight">{s.title}</h3>
+          <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/* ---------- Roles ---------- */
+
+export function RoleAccordion() {
+  return (
+    <div className="border-t border-rule">
+      {roles.map((r) => (
+        <Accordion
+          key={r.title}
+          summary={
+            <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-8">
+              <span className="font-serif text-[28px] leading-tight text-blue md:text-[34px]">{r.title}</span>
+              <span className="text-[14px] text-muted md:text-right">{r.term}</span>
+            </div>
+          }
+        >
+          <div className="grid gap-8 md:grid-cols-12">
+            <p className="text-[17px] leading-relaxed text-text md:col-span-7">{r.body}</p>
+            <div className="md:col-span-5">
+              <p className="eyebrow !text-[12px]">{r.title === "Investment Committee" ? "Members and Authority" : "Duties"}</p>
+              <ul className="mt-3 space-y-2 text-[15.5px] text-text">
+                {r.duties.map((d) => (
+                  <li key={d} className="flex gap-3">
+                    <span aria-hidden className="mt-[12px] h-px w-3 shrink-0 bg-blue" />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+              <p className="eyebrow mt-6 !text-[12px]">Eligibility and Term</p>
+              <p className="mt-2 text-[15.5px] text-text">{r.term}</p>
+            </div>
+          </div>
+        </Accordion>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- Alumni ---------- */
+
+/**
+ * Employer grid: six columns on desktop, two on mobile, marks no larger than 144 x 40.
+ * Official original-color logo files have not been supplied yet, so each cell shows the firm name.
+ * To add a logo, place the official file in public/logos/ and render it inside the cell at max-h-10 max-w-36.
+ */
+export function AlumniWall() {
+  return (
+    <div>
+      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius)] border border-rule bg-rule sm:grid-cols-3 lg:grid-cols-6">
+        {alumniFirms.map((f) => (
+          <li key={f} className="flex min-h-[88px] items-center justify-center bg-cream px-4 text-center md:min-h-[104px]">
+            <span className="max-w-36 font-serif text-[20px] leading-tight text-blue md:text-[22px]">{f}</span>
+          </li>
+        ))}
+        {/* Fill the last row so the grid reads as complete at three and six columns. */}
+        {Array.from({ length: (6 - (alumniFirms.length % 6)) % 6 }, (_, i) => (
+          <li key={`fill-${i}`} aria-hidden className="hidden bg-cream sm:block" />
+        ))}
+      </ul>
+      <p className="mt-5 max-w-3xl text-[13.5px] leading-relaxed text-muted">
+        Firms are listed to show where {site.parent.name} alumni work. Their names and marks belong to their owners, and
+        listing them does not imply that any firm endorses or is affiliated with Zenith Capital.
+      </p>
+    </div>
+  );
+}
+
+/* ---------- Contact ---------- */
+
+export const contacts = [
+  {
+    title: "Alumni",
+    body: "If you work in investing and want to review pitches or join the Alumni Advisory Council, email us.",
+    subject: "Alumni Advisory Council",
+    cta: "Email About the Council",
+  },
+  {
+    title: "Recruiters",
+    body: "We can confirm a member’s role on the fund and explain what pod members work on.",
+    subject: "Recruiting inquiry",
+    cta: "Email the Fund",
+  },
+  {
+    title: "AEZ Brothers",
+    body: "To join a pod next semester, ask about training and the endorsement process.",
+    subject: "Joining a pod",
+    cta: "Email About Joining",
+  },
+];
+
+export const mail = (subject: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(`Zenith Capital: ${subject}`)}`;
+
+export function ContactRoutes() {
+  return (
+    <div className="grid gap-[var(--gap)] md:grid-cols-3">
+      {contacts.map((c, i) => (
+        <div
+          key={c.title}
+          data-reveal
+          style={{ ["--d" as string]: `${i * 80}ms` }}
+          className="flex flex-col rounded-[var(--radius)] border border-rule bg-white/60 p-7 md:p-8"
+        >
+          <h3 className="text-[32px] leading-tight">{c.title}</h3>
+          <p className="mt-3 flex-1 text-[16px] leading-relaxed text-muted">{c.body}</p>
+          <a href={mail(c.subject)} className="btn btn-primary mt-8 self-start">
+            {c.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- Preview card linking to a detail page ---------- */
+
+export function PreviewCard({
+  href,
   eyebrow,
   title,
   body,
-  href,
-  label,
+  image,
+  position = "50% 50%",
+  delay = 0,
 }: {
+  href: string;
   eyebrow: string;
   title: string;
   body: string;
-  href: string;
-  label: string;
+  image: StaticImageData;
+  position?: string;
+  delay?: number;
 }) {
   return (
-    <section className="dark relative overflow-hidden">
-      <svg aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[720px] opacity-[0.07]" viewBox="0 0 720 420">
-        <path d="M0 420 360 40l360 380" fill="none" stroke="#fff" strokeWidth="2" />
-        <path d="M120 420 360 166l240 254" fill="none" stroke="#fff" strokeWidth="1" />
-        <circle cx="360" cy="14" r="9" fill="#fff" />
-      </svg>
-      <div className="wrap section relative grid items-end gap-10 md:grid-cols-12">
-        <div className="md:col-span-8" data-reveal>
-          <p className="eyebrow eyebrow-light">{eyebrow}</p>
-          <h2 className="h2 mt-5 max-w-2xl">{title}</h2>
-          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/65">{body}</p>
-        </div>
-        <div className="md:col-span-4 md:text-right" data-reveal>
-          <Link href={href} className="btn btn-light">
-            {label} <span aria-hidden>→</span>
-          </Link>
-        </div>
+    <Link
+      href={href}
+      data-reveal
+      style={{ ["--d" as string]: `${delay}ms` }}
+      className="group flex flex-col no-underline"
+    >
+      <div className="art relative aspect-[16/9]">
+        <Image
+          src={image}
+          alt=""
+          fill
+          placeholder="blur"
+          sizes="(min-width: 768px) 33vw, 100vw"
+          className="object-cover transition-transform duration-[180ms] group-hover:scale-[1.02]"
+          style={{ objectPosition: position }}
+        />
       </div>
-    </section>
+      <p className="eyebrow mt-6">{eyebrow}</p>
+      <h3 className="mt-3 text-[32px] leading-tight">{title}</h3>
+      <p className="mt-3 flex-1 text-[16px] leading-relaxed text-muted">{body}</p>
+      <span className="link-arrow mt-5 self-start">
+        Read More <span aria-hidden>→</span>
+      </span>
+    </Link>
   );
 }

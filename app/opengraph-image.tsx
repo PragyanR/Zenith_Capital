@@ -7,10 +7,10 @@ export const contentType = "image/png";
 
 export default function Image() {
   const bars = [
-    ["#102a4c", 50],
-    ["#7d1f2b", 25],
-    ["#5d7290", 15],
-    ["#b08d4f", 10],
+    ["#174D91", 50],
+    ["#3276C7", 25],
+    ["#8FB0D9", 15],
+    ["#D9C8AE", 10],
   ] as const;
   return new ImageResponse(
     (
@@ -22,13 +22,12 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#fbfaf7",
-          color: "#0d1726",
+          background: "#F7F4EA",
+          color: "#174D91",
           fontFamily: "serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ width: 56, height: 56, background: "#102a4c", display: "flex" }} />
           <div style={{ fontSize: 34, letterSpacing: 6 }}>ZENITH CAPITAL</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -36,10 +35,10 @@ export default function Image() {
           <div style={{ fontSize: 76, lineHeight: 1.05 }}>Alpha Epsilon Zeta</div>
           <div style={{ display: "flex", gap: 6, marginTop: 48, width: 1040 }}>
             {bars.map(([c, w]) => (
-              <div key={c} style={{ width: `${w}%`, height: 16, background: c }} />
+              <div key={c} style={{ width: `${w}%`, height: 16, background: c, borderRadius: 4 }} />
             ))}
           </div>
-          <div style={{ fontSize: 24, marginTop: 24, color: "#5f6878", fontFamily: "sans-serif" }}>
+          <div style={{ fontSize: 24, marginTop: 24, color: "#4F5D70", fontFamily: "sans-serif" }}>
             Long/short equity · Sector ETFs · Fixed income · Derivatives
           </div>
         </div>

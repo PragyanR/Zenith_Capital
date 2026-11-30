@@ -1,203 +1,88 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AlumniWall, AllocationBar, MandateList, PodGrid, ProcessSteps, SectionHead } from "@/components/Blocks";
-import StructureDiagram from "@/components/StructureDiagram";
-import { pods, principles, roles } from "@/content/fund";
+import { AllocationBar, AllocationSummary, AlumniWall, PreviewCard, SectionHead } from "@/components/Blocks";
 import { site } from "@/content/site";
-import membersPhoto from "@/public/images/members.jpg";
+import hero from "@/public/art/campanile-hero-v2.webp";
+import library from "@/public/art/campus-library-exterior.webp";
+import terrace from "@/public/art/campanile-terrace-overlook.webp";
+import heroAlt from "@/public/art/campanile-hero-v1.webp";
 
-const contacts = [
-  {
-    title: "Alumni",
-    body: "If you work in investing and want to review pitches or join the Alumni Advisory Council, email us.",
-    subject: "Alumni Advisory Council",
-    cta: "Email About the Council",
-  },
-  {
-    title: "Recruiters",
-    body: "We can confirm a member’s role on the fund and explain what pod members work on.",
-    subject: "Recruiting inquiry",
-    cta: "Email the Fund",
-  },
-  {
-    title: "AEZ Brothers",
-    body: "To join a pod next semester, ask about training and the endorsement process.",
-    subject: "Joining a pod",
-    cta: "Email About Joining",
-  },
+const facts: [string, string][] = [
+  ["4", "Strategy pods, each with its own leader"],
+  ["5", "Risk limits that apply to every position"],
+  ["50%", "Target allocation to long/short equity"],
+  [String(site.parent.founded), `Year ${site.parent.name} was founded at Berkeley`],
 ];
-
-const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(`Zenith Capital: ${subject}`)}`;
 
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate flex min-h-[min(86svh,820px)] items-end overflow-hidden bg-navy-deep">
+      {/* Hero: full-width artwork, cream fade beneath live HTML text, one primary CTA. */}
+      <section className="relative isolate flex min-h-[calc(100svh-var(--header-h))] flex-col justify-end overflow-hidden">
         <Image
-          src={membersPhoto}
-          alt="Brothers of Alpha Epsilon Zeta in front of Doe Library, UC Berkeley"
+          src={hero}
+          alt="Painted view of the Campanile and the UC Berkeley campus looking west to the Golden Gate"
           fill
           priority
           placeholder="blur"
           sizes="100vw"
-          className="-z-20 object-cover object-[50%_35%]"
+          className="-z-20 object-cover object-[84%_35%] md:object-[70%_35%]"
         />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep via-navy-deep/70 to-navy-deep/10" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/80 via-navy-deep/30 to-transparent" />
-
-        <div className="wrap pb-16 pt-40 md:pb-24">
-          <p className="eyebrow eyebrow-light rise">Alpha Epsilon Zeta · UC Berkeley</p>
-          <h1 className="display rise mt-5 max-w-3xl !text-white" style={{ ["--d" as string]: "60ms" }}>
-            The Investment Fund of Alpha Epsilon Zeta
-          </h1>
-          <p className="rise mt-7 max-w-xl text-[18px] leading-relaxed text-white/80 md:text-[20px]" style={{ ["--d" as string]: "120ms" }}>
-            Brothers research and pitch investments across four strategy pods. An investment committee of officers and
-            alumni votes on every position.
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 -z-10 h-[62%]"
+          style={{ background: "linear-gradient(to bottom, rgba(247,244,234,0) 0%, rgba(247,244,234,0.82) 42%, var(--cream) 78%)" }}
+        />
+        <div className="wrap pb-14 pt-48 text-center md:pb-20">
+          <h1 className="display rise mx-auto max-w-4xl">A higher perspective.</h1>
+          <p className="rise mx-auto mt-5 max-w-xl text-[18px] leading-relaxed text-text md:text-[21px]" style={{ ["--d" as string]: "80ms" }}>
+            The student-led investment fund of {site.parent.name} at UC Berkeley.
           </p>
-          <div className="rise mt-10 flex flex-wrap gap-3" style={{ ["--d" as string]: "180ms" }}>
-            <Link href="/#approach" className="btn btn-light">
-              How We Invest <span aria-hidden>→</span>
-            </Link>
-            <Link href="/#contact" className="btn btn-ghost-light">
-              Contact
+          <div className="rise mt-9" style={{ ["--d" as string]: "140ms" }}>
+            <Link href="/approach/" className="btn btn-primary min-w-[240px]">
+              Explore Zenith
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Key facts */}
-      <section aria-label="Fund at a glance" className="border-b border-rule bg-white">
-        <div className="wrap">
-          <dl className="grid grid-cols-2 gap-px bg-rule md:grid-cols-4">
-            {[
-              ["4", "Strategy pods, each with its own leader"],
-              ["5", "Risk limits that apply to every position"],
-              ["50%", "Target allocation to long/short equity"],
-              [String(site.parent.founded), `Year ${site.parent.name} was founded at Berkeley`],
-            ].map(([v, l]) => (
-              <div key={l} className="flex flex-col bg-white py-8 pr-4 md:py-10 [&:nth-child(even)]:pl-5 md:[&:not(:first-child)]:pl-8">
-                <dt className="order-2 mt-3 max-w-[15rem] text-[13.5px] leading-snug text-muted">{l}</dt>
-                <dd className="figure order-1 text-[40px] leading-none text-ink md:text-[48px]">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      {/* Fund overview */}
+      <section aria-labelledby="overview-title" className="wrap pt-6">
+        <h2 id="overview-title" className="sr-only">Fund at a Glance</h2>
+        <p className="mx-auto max-w-3xl text-center text-[18px] leading-relaxed text-muted" data-reveal>
+          Brothers research and pitch investments across four strategy pods. An investment committee of officers and alumni
+          votes on every position.
+        </p>
+        <dl className="mt-12 grid grid-cols-2 gap-[var(--gap)] border-y border-rule py-10 md:grid-cols-4" data-reveal="inner">
+          {facts.map(([v, l], i) => (
+            <div key={l} className="flex flex-col" style={{ ["--d" as string]: `${i * 70}ms` }}>
+              <dt className="order-2 mt-3 max-w-[15rem] text-[14.5px] leading-snug text-muted">{l}</dt>
+              <dd className="figure order-1 text-[52px] leading-none md:text-[64px]">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* Approach */}
-      <section id="approach" className="section">
-        <div className="wrap">
-          <SectionHead index="01" eyebrow="Approach" title="How the Fund Invests">
-            <p>
-              Zenith invests part of AEZ&rsquo;s own funds. Members split into four pods, each running one strategy, and every
-              position starts with research that the rest of the fund can read.
-            </p>
-          </SectionHead>
-
-          <div className="mt-16 grid gap-px border-y border-rule bg-rule md:mt-20 md:grid-cols-3">
-            {principles.map((p, i) => (
-              <div key={p.title} className="bg-paper py-9 md:px-8 md:first:pl-0 md:last:pr-0" data-reveal="inner" style={{ ["--d" as string]: `${i * 80}ms` }}>
-                <p className="num text-[13px] text-maroon">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-4 text-[26px]">{p.title}</h3>
-                <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{p.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Portfolio */}
-      <section id="portfolio" className="section border-t border-rule bg-white">
-        <div className="wrap">
-          <SectionHead index="02" eyebrow="Portfolio" title="Target Allocation by Pod">
-            <p>
+      {/* Portfolio preview */}
+      <section className="section">
+        <div className="wrap grid gap-12 md:grid-cols-12 md:gap-[var(--gap)]">
+          <div className="md:col-span-5" data-reveal>
+            <p className="eyebrow">Portfolio</p>
+            <h2 className="h2 mt-4">Four Pods, One Mandate</h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-muted">
               Each pod has a target share of the portfolio. A pod&rsquo;s share can move up to 10 points from its target,
               depending on how it performs.
             </p>
-          </SectionHead>
-
-          <div className="mt-14 md:mt-16" data-reveal>
+            <Link href="/portfolio/" className="link-arrow mt-8">
+              See the Strategies <span aria-hidden>→</span>
+            </Link>
+          </div>
+          <div className="md:col-span-7 md:pt-2" data-reveal>
             <AllocationBar height={22} />
-            <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-[14px] text-muted">
-              {pods.map((p) => (
-                <li key={p.id} className="inline-flex items-center gap-2.5">
-                  <span aria-hidden className="h-2.5 w-2.5" style={{ background: p.color }} />
-                  {p.name} <span className="num text-ink">{p.target}%</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mt-14">
-            <PodGrid detailed />
-          </div>
-        </div>
-      </section>
-
-      {/* Risk */}
-      <section className="dark section">
-        <div className="wrap">
-          <SectionHead index="03" eyebrow="Risk" title="Risk Limits" light>
-            <p>
-              These limits apply to every pod. The VP of Investments monitors them and is responsible for keeping the fund
-              inside them.
-            </p>
-          </SectionHead>
-          <div className="mt-14 md:mt-16">
-            <MandateList light />
-          </div>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section id="process" className="section">
-        <div className="wrap">
-          <SectionHead index="04" eyebrow="Process" title="From Research to Committee Vote">
-            <p>Every position goes through the same 5 steps.</p>
-          </SectionHead>
-          <div className="mt-14 md:mt-20">
-            <ProcessSteps />
-          </div>
-        </div>
-      </section>
-
-      {/* Structure */}
-      <section id="structure" className="section border-t border-rule bg-white">
-        <div className="wrap">
-          <SectionHead index="05" eyebrow="Structure" title="Who Makes the Decisions">
-            <p>
-              The VP of Investments is elected by AEZ each year and appoints the Pod Leaders. The VP and the Alumni Advisory
-              Council form the Investment Committee, which votes on every pitch.
-            </p>
-          </SectionHead>
-          <div className="mt-14 border border-rule bg-paper p-4 md:mt-16 md:p-10" data-reveal>
-            <StructureDiagram />
-          </div>
-
-          <div className="mt-16 border-t border-rule">
-            {roles.map((r, i) => (
-              <article
-                key={r.title}
-                data-reveal
-                style={{ ["--d" as string]: `${i * 60}ms` }}
-                className="grid gap-4 border-b border-rule py-8 md:grid-cols-12 md:gap-8"
-              >
-                <div className="md:col-span-4">
-                  <h3 className="text-[24px]">{r.title}</h3>
-                  <p className="mt-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-maroon">{r.term}</p>
-                </div>
-                <p className="text-[16px] leading-relaxed text-muted md:col-span-4">{r.body}</p>
-                <ul className="space-y-2 text-[15px] text-text md:col-span-4">
-                  {r.duties.map((d) => (
-                    <li key={d} className="flex gap-3">
-                      <span aria-hidden className="mt-[12px] h-px w-3 shrink-0 bg-maroon" />
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+            <div className="mt-8">
+              <AllocationSummary />
+            </div>
+            <p className="mt-4 text-[13.5px] text-muted">Targets, not actual holdings.</p>
           </div>
         </div>
       </section>
@@ -205,48 +90,68 @@ export default function Home() {
       {/* Alumni */}
       <section className="section border-t border-rule">
         <div className="wrap">
-          <SectionHead index="06" eyebrow="Alumni" title="Where AEZ Alumni Work">
+          <SectionHead eyebrow="Alumni" title="Where AEZ Alumni Work">
             <p>
               {site.parent.name} was founded at Berkeley in {site.parent.founded}. Alumni at these firms advise the fund and
               review pitches.
             </p>
           </SectionHead>
-          <div className="mt-14 md:mt-16" data-reveal>
+          <div className="mt-12 md:mt-14" data-reveal>
             <AlumniWall />
           </div>
         </div>
       </section>
 
+      {/* Previews of the detail pages */}
+      <section className="section border-t border-rule">
+        <div className="wrap">
+          <SectionHead eyebrow="Inside the Fund" title="How Zenith Works" />
+          <div className="mt-12 grid gap-12 md:mt-14 md:grid-cols-3 md:gap-[var(--gap)]">
+            <PreviewCard
+              href="/approach/"
+              eyebrow="Approach"
+              title="Research and Risk Limits"
+              body="Fundamental research, written pitches, and five hard limits on every position."
+              image={library}
+              position="30% 50%"
+            />
+            <PreviewCard
+              href="/process/"
+              eyebrow="Process"
+              title="From Research to Committee Vote"
+              body="Every position goes through the same five steps, from pod training to the semester investor letter."
+              image={terrace}
+              delay={80}
+            />
+            <PreviewCard
+              href="/structure/"
+              eyebrow="Structure"
+              title="Who Makes the Decisions"
+              body="An elected VP, appointed Pod Leaders, and an Investment Committee with alumni that votes on every pitch."
+              image={heroAlt}
+              position="75% 40%"
+              delay={160}
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Contact */}
-      <section id="contact" className="dark section relative overflow-hidden">
-        <svg aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[720px] opacity-[0.07]" viewBox="0 0 720 420">
-          <path d="M0 420 360 40l360 380" fill="none" stroke="#fff" strokeWidth="2" />
-          <path d="M120 420 360 166l240 254" fill="none" stroke="#fff" strokeWidth="1" />
-          <circle cx="360" cy="14" r="9" fill="#fff" />
-        </svg>
-        <div className="wrap relative">
-          <SectionHead index="07" eyebrow="Contact" title="Get in Touch" light>
-            <p>
-              Email{" "}
-              <a href={`mailto:${site.email}`} className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+      <section className="wrap pb-[var(--section)]">
+        <div className="flex flex-col items-start gap-8 rounded-[var(--radius)] bg-blue px-8 py-12 text-white md:flex-row md:items-end md:justify-between md:px-14 md:py-16" data-reveal>
+          <div className="max-w-2xl">
+            <h2 className="h2 !text-white">Get in Touch</h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-white/85">
+              Alumni, recruiters, and AEZ brothers can reach the VP of Investments or a Pod Leader at{" "}
+              <a href={`mailto:${site.email}`} className="text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">
                 {site.email}
               </a>
-              . The VP of Investments or a Pod Leader will reply.
+              .
             </p>
-          </SectionHead>
-
-          <div className="mt-14 grid gap-px bg-white/10 md:mt-16 md:grid-cols-3">
-            {contacts.map((c, i) => (
-              <div key={c.title} className="flex flex-col bg-navy-deep py-9 md:px-8 md:first:pl-0 md:last:pr-0" data-reveal="inner" style={{ ["--d" as string]: `${i * 80}ms` }}>
-                <p className="num text-[13px] text-[#d9b9be]">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-4 text-[26px]">{c.title}</h3>
-                <p className="mt-3 flex-1 text-[15.5px] leading-relaxed text-white/65">{c.body}</p>
-                <a href={mail(c.subject)} className="link-arrow mt-8 self-start !text-white hover:!text-[#d9b9be]">
-                  {c.cta} <span aria-hidden>→</span>
-                </a>
-              </div>
-            ))}
           </div>
+          <Link href="/contact/" className="btn btn-light shrink-0">
+            Contact Zenith
+          </Link>
         </div>
       </section>
     </>

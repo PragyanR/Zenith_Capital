@@ -1,7 +1,7 @@
 import { pods } from "@/content/fund";
 
-const F = "var(--font-inter), system-ui, sans-serif";
-const SERIF = "var(--font-source-serif), Georgia, serif";
+const F = "var(--font-dm-sans), system-ui, sans-serif";
+const SERIF = "var(--font-instrument), Georgia, serif";
 
 function Box({
   x,
@@ -10,7 +10,7 @@ function Box({
   h,
   title,
   sub,
-  fill = "#fff",
+  fill = "var(--cream)",
   dark = false,
   accent,
 }: {
@@ -26,15 +26,15 @@ function Box({
 }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} fill={fill} stroke={dark ? "none" : "var(--rule)"} />
-      {accent && <rect x={x} y={y} width={w} height={3} fill={accent} />}
+      <rect x={x} y={y} width={w} height={h} rx={10} fill={fill} stroke={dark ? "none" : "var(--blue)"} strokeOpacity={0.35} />
+      {accent && <rect x={x + 14} y={y + 14} width={22} height={6} rx={3} fill={accent} />}
       <text
         x={x + w / 2}
         y={sub ? y + h / 2 - 4 : y + h / 2 + 6}
         textAnchor="middle"
         fontFamily={SERIF}
-        fontSize="19"
-        fill={dark ? "#fff" : "var(--ink)"}
+        fontSize="22"
+        fill={dark ? "#fff" : "var(--blue)"}
       >
         {title}
       </text>
@@ -46,7 +46,7 @@ function Box({
           fontFamily={F}
           fontSize="11.5"
           letterSpacing="0.06em"
-          fill={dark ? "rgba(255,255,255,0.65)" : "var(--muted)"}
+          fill={dark ? "rgba(255,255,255,0.8)" : "var(--muted)"}
         >
           {sub}
         </text>
@@ -57,7 +57,7 @@ function Box({
 
 function Label({ x, y, children, anchor = "middle" }: { x: number; y: number; children: string; anchor?: "start" | "middle" | "end" }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} fontFamily={F} fontSize="11" fontWeight="600" letterSpacing="0.1em" fill="var(--maroon)">
+    <text x={x} y={y} textAnchor={anchor} fontFamily={F} fontSize="11" fontWeight="600" letterSpacing="0.1em" fill="var(--blue)">
       {children.toUpperCase()}
     </text>
   );
@@ -80,11 +80,11 @@ export default function StructureDiagram() {
           </desc>
           <defs>
             <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 10 5 0 10z" fill="var(--ink)" />
+              <path d="M0 0 10 5 0 10z" fill="var(--blue)" />
             </marker>
           </defs>
 
-          <g fill="none" stroke="var(--ink)" strokeWidth="1.2" markerEnd="url(#arr)">
+          <g fill="none" stroke="var(--blue)" strokeWidth="1.4" markerEnd="url(#arr)">
             {/* VP and Alumni Council sit on the IC */}
             <path d="M160 200V60h166" />
             <path d="M800 200V60H634" />
@@ -98,7 +98,7 @@ export default function StructureDiagram() {
             <path d="M22 506V236h14" />
           </g>
           {/* Pod Leaders lead pods */}
-          <g fill="none" stroke="var(--ink)" strokeWidth="1.2">
+          <g fill="none" stroke="var(--blue)" strokeWidth="1.4">
             <path d="M480 272v40" />
             <path d={`M${podX0 + podW / 2} 312H${podX0 + podW * 3.5 + podGap * 3}`} />
             {pods.map((_, i) => (
@@ -106,13 +106,13 @@ export default function StructureDiagram() {
             ))}
           </g>
           {/* Actives join pods */}
-          <g fill="none" stroke="var(--maroon)" strokeWidth="1.2" strokeDasharray="3 4" markerEnd="url(#arr)">
+          <g fill="none" stroke="var(--blue)" strokeWidth="1.4" strokeDasharray="3 4" markerEnd="url(#arr)">
             {pods.map((_, i) => (
               <path key={i} d={`M${podX0 + podW / 2 + i * (podW + podGap)} 506v-38`} />
             ))}
           </g>
 
-          <Box x={330} y={22} w={300} h={76} title="Investment Committee" sub="VOTES ON EVERY PITCH" fill="var(--navy)" dark />
+          <Box x={330} y={22} w={300} h={76} title="Investment Committee" sub="VOTES ON EVERY PITCH" fill="var(--blue)" dark />
           <Box x={40} y={200} w={240} h={72} title="VP of Investments" sub="ELECTED ANNUALLY" />
           <Box x={360} y={200} w={240} h={72} title="Pod Leaders" sub="APPOINTED EACH SEMESTER" />
           <Box x={680} y={200} w={240} h={72} title="Alumni Advisory Council" sub="INDUSTRY ALUMNI" />
@@ -125,10 +125,10 @@ export default function StructureDiagram() {
               h={100}
               title={p.short}
               sub={`TARGET ${p.target}%`}
-              accent={p.color}
+              fill="var(--sand)"
             />
           ))}
-          <Box x={22} y={506} w={916} h={64} title="AEZ Active Body" sub="ELECTS THE VP · BROTHERS JOIN PODS AFTER TRAINING" fill="var(--paper-2)" />
+          <Box x={22} y={506} w={916} h={64} title="AEZ Active Body" sub="ELECTS THE VP · BROTHERS JOIN PODS AFTER TRAINING" fill="var(--cream-2)" />
 
           <Label x={172} y={130} anchor="start">Member of IC</Label>
           <Label x={788} y={130} anchor="end">Member of IC</Label>
@@ -150,9 +150,14 @@ export default function StructureDiagram() {
           ["Pod Leaders", "Appointed each semester. Lead and endorse pod members."],
           ["Four Strategy Pods", pods.map((p) => `${p.short} ${p.target}%`).join(" · ")],
         ].map(([t, d], i) => (
-          <li key={t} className={`border border-rule p-5 ${i === 3 ? "border-navy bg-navy text-white" : "bg-white"}`}>
-            <p className={`font-serif text-[20px] ${i === 3 ? "text-white" : "text-ink"}`}>{t}</p>
-            <p className={`mt-1 text-[14.5px] ${i === 3 ? "text-white/70" : "text-muted"}`}>{d}</p>
+          <li
+            key={t}
+            className={`rounded-[10px] border p-5 ${
+              i === 3 ? "border-blue bg-blue" : i === 5 ? "border-blue/30 bg-sand" : "border-blue/30 bg-cream"
+            }`}
+          >
+            <p className={`font-serif text-[24px] leading-tight ${i === 3 ? "text-white" : "text-blue"}`}>{t}</p>
+            <p className={`mt-1 text-[14.5px] ${i === 3 ? "text-white/80" : "text-text"}`}>{d}</p>
           </li>
         ))}
       </ol>

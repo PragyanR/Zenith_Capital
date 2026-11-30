@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Zenith Capital",
-  tagline: "The investment fund of Alpha Epsilon Zeta at UC Berkeley.",
+  tagline: "The student-led investment fund of Alpha Epsilon Zeta at UC Berkeley.",
   description:
     "Zenith Capital is the student-run investment fund of Alpha Epsilon Zeta at UC Berkeley. Brothers research and pitch across four strategy pods, and an investment committee of officers and alumni votes on every position.",
   // Public address, no trailing slash. Update when the site moves to a custom domain.
@@ -24,11 +24,11 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/#approach", label: "Approach" },
-  { href: "/#portfolio", label: "Portfolio" },
-  { href: "/#process", label: "Process" },
-  { href: "/#structure", label: "Structure" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/approach/", label: "Approach" },
+  { href: "/portfolio/", label: "Portfolio" },
+  { href: "/process/", label: "Process" },
+  { href: "/structure/", label: "Structure" },
+  { href: "/contact/", label: "Contact" },
 ] as const;
 
 export const disclosure =

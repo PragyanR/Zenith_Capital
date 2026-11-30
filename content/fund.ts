@@ -25,7 +25,7 @@ export const pods: Pod[] = [
     detail:
       "The largest pod. Members research individual companies, value them on earnings and cash flow, and pair long and short positions so the pod has little exposure to the overall market.",
     instruments: ["Single-name equities", "Paired positions", "Net beta under 0.2"],
-    color: "var(--navy)",
+    color: "var(--blue)",
   },
   {
     id: "sector-etfs",
@@ -38,7 +38,7 @@ export const pods: Pod[] = [
     detail:
       "When the view is about an industry rather than one company, the pod buys a sector ETF. Holdings are reviewed and rotated as economic conditions change.",
     instruments: ["Sector and thematic ETFs", "Macro research", "Rotation reviews"],
-    color: "var(--maroon)",
+    color: "var(--blue-bright)",
   },
   {
     id: "fixed-income",
@@ -51,7 +51,7 @@ export const pods: Pod[] = [
     detail:
       "The pod holds high-quality, easy-to-sell bonds and manages the cash reserve the fund keeps for margin and withdrawals.",
     instruments: ["U.S. Treasuries", "Certificates of deposit", "Investment-grade credit"],
-    color: "var(--slate)",
+    color: "var(--blue-soft)",
   },
   {
     id: "derivatives",
@@ -64,7 +64,7 @@ export const pods: Pod[] = [
     detail:
       "The pod buys protective puts against risks the Long/Short pod cannot diversify away, and sells covered calls on stocks the fund already owns.",
     instruments: ["Protective puts", "Covered calls", "Portfolio hedges"],
-    color: "var(--gold)",
+    color: "var(--sand)",
   },
 ];
 

@@ -23,14 +23,14 @@ npm run lint     # type-check
 
 ### Editing
 
-The site is one page (`app/page.tsx`) with sections for Approach, Portfolio, Risk, Process, Structure, Alumni, and Contact. Text lives in `content/`:
+The site has six pages: Home (`app/page.tsx`) plus `app/approach`, `app/portfolio`, `app/process`, `app/structure`, and `app/contact`. Text lives in `content/`:
 
 | File | What it holds |
 | --- | --- |
-| `site.ts` | Name, URL, contact email, links, footer disclosure |
+| `site.ts` | Name, URL, contact email, links, navigation, footer disclosure |
 | `fund.ts` | Pods and target allocations, risk limits, principles, process steps, roles, alumni firms |
 
-The hero photo is `public/images/members.jpg`. Replace that file to change it.
+Design tokens (colors, type, spacing) are at the top of `app/globals.css`, following the November 2026 design guide. Artwork is in `public/art/`, the wordmark PNGs in `public/brand/`, and the group photo in `public/photos/`. To add an official alumni logo, put the file in `public/logos/` and render it in `AlumniWall` (`components/Blocks.tsx`).
 
 ### Deploying (free, GitHub Pages)
 
