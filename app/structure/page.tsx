@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageBanner, RoleAccordion, SectionHead } from "@/components/Blocks";
 import StructureDiagram from "@/components/StructureDiagram";
-import heroAlt from "@/public/art/campanile-hero-v1.webp";
+import group from "@/public/photos/group-event.jpg";
 
 export const metadata: Metadata = {
   title: "Structure",
@@ -14,8 +14,8 @@ export default function StructurePage() {
       <PageBanner
         eyebrow="Structure"
         title="Who Makes the Decisions"
-        image={heroAlt}
-        position="72% 42%"
+        image={group}
+        position="50% 45%"
         lede={
           <p>
             The VP of Investments is elected by AEZ each year and appoints the Pod Leaders. The VP and the Alumni Advisory
@@ -26,7 +26,7 @@ export default function StructurePage() {
 
       <section className="section">
         <div className="wrap">
-          <div className="rounded-[var(--radius)] border border-rule bg-white/50 p-4 md:p-10" data-reveal>
+          <div className="rounded-[var(--radius)] border border-rule bg-white/50 p-4 md:p-10">
             <StructureDiagram />
           </div>
         </div>
@@ -37,7 +37,7 @@ export default function StructurePage() {
           <SectionHead eyebrow="Roles" title="Roles and Duties">
             <p>Expand each role for its duties, eligibility, and term.</p>
           </SectionHead>
-          <div className="mt-12 md:mt-14" data-reveal>
+          <div className="mt-12 md:mt-14">
             <RoleAccordion />
           </div>
         </div>

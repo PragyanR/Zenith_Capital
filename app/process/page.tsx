@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageBanner, ProcessTimeline } from "@/components/Blocks";
-import terrace from "@/public/art/campanile-terrace-overlook.webp";
+import panel from "@/public/photos/panel.jpg";
 
 export const metadata: Metadata = {
   title: "Process",
@@ -14,8 +14,7 @@ export default function ProcessPage() {
       <PageBanner
         eyebrow="Process"
         title="From Research to Committee Vote"
-        image={terrace}
-        aspect="2 / 1"
+        image={panel}
         position="50% 45%"
         lede={<p>Every position goes through the same 5 steps.</p>}
       />

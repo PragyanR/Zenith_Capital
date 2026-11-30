@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactRoutes, PageBanner, SectionHead } from "@/components/Blocks";
 import { site } from "@/content/site";
-import hero from "@/public/art/campanile-hero-v2.webp";
+import brothers from "@/public/photos/brothers.jpg";
 import group from "@/public/photos/aez-group.webp";
 
 export const metadata: Metadata = {
@@ -16,8 +16,8 @@ export default function ContactPage() {
       <PageBanner
         eyebrow="Contact"
         title="Get in Touch"
-        image={hero}
-        position="78% 40%"
+        image={brothers}
+        position="50% 40%"
         lede={
           <p>
             Email{" "}
@@ -38,7 +38,7 @@ export default function ContactPage() {
       <section className="section border-t border-rule">
         <div className="wrap">
           <SectionHead eyebrow="Community" title="Meet the Community" />
-          <figure className="mx-auto mt-12 max-w-[1280px] md:mt-14" data-reveal>
+          <figure className="mx-auto mt-12 max-w-[1280px] md:mt-14">
             <Image
               src={group}
               alt="Brothers of Alpha Epsilon Zeta, UC Berkeley"

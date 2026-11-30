@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AllocationBar, PageBanner, PodAccordion } from "@/components/Blocks";
 import { pods } from "@/content/fund";
-import bay from "@/public/art/bay-overlook.webp";
+import auditorium from "@/public/photos/auditorium.jpg";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -14,7 +14,7 @@ export default function PortfolioPage() {
       <PageBanner
         eyebrow="Portfolio"
         title="Target Allocation by Pod"
-        image={bay}
+        image={auditorium}
         position="50% 55%"
         lede={
           <p>
@@ -26,7 +26,7 @@ export default function PortfolioPage() {
 
       <section className="section">
         <div className="wrap">
-          <div data-reveal>
+          <div>
             <AllocationBar height={26} />
             <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-[14.5px] text-muted">
               {pods.map((p) => (
@@ -38,7 +38,7 @@ export default function PortfolioPage() {
             </ul>
           </div>
 
-          <div className="mt-14" data-reveal>
+          <div className="mt-14">
             <PodAccordion />
           </div>
           <p className="mt-6 max-w-2xl text-[14px] leading-relaxed text-muted">

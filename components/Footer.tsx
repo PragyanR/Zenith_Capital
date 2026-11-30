@@ -1,8 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Wordmark } from "./Brand";
 import { disclosure, nav, site } from "@/content/site";
-import panorama from "@/public/art/footer-panorama.webp";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const linkCls = "text-white/80 no-underline transition-colors duration-[180ms] hover:text-white";
@@ -11,21 +9,6 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer>
-      {/* Decorative panorama that fades up into the cream page. */}
-      <div className="relative -mb-px">
-        <Image
-          src={panorama}
-          alt=""
-          sizes="100vw"
-          placeholder="blur"
-          className="block h-[180px] w-full object-cover object-bottom sm:h-[240px] lg:h-auto lg:max-h-[360px]"
-          style={{
-            maskImage: "linear-gradient(to bottom, transparent, black 38%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent, black 38%)",
-          }}
-        />
-      </div>
-
       <div className="bg-blue-dark text-white/75">
         <div className="wrap pb-10 pt-14 md:pt-16">
           <div className="grid gap-12 md:grid-cols-12">

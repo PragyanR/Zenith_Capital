@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { alumniFirms, mandate, pods, process, roles } from "@/content/fund";
 import { site } from "@/content/site";
+import LogoCarousel from "./LogoCarousel";
 
 /* ---------- Page header with landscape banner ---------- */
 
@@ -22,7 +23,7 @@ export function PageBanner({
 }) {
   return (
     <section className="wrap pt-10 md:pt-14">
-      <div className="art rise relative w-full" style={{ aspectRatio: aspect, minHeight: 200 }}>
+      <div className="art relative w-full" style={{ aspectRatio: aspect, minHeight: 200 }}>
         <Image
           src={image}
           alt=""
@@ -36,11 +37,11 @@ export function PageBanner({
       </div>
       <div className="grid gap-6 pt-10 md:grid-cols-12 md:gap-8 md:pt-14">
         <div className="md:col-span-7">
-          <p className="eyebrow rise" style={{ ["--d" as string]: "60ms" }}>{eyebrow}</p>
-          <h1 className="page-title rise mt-4" style={{ ["--d" as string]: "100ms" }}>{title}</h1>
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="page-title mt-4">{title}</h1>
         </div>
         {lede && (
-          <div className="lede rise md:col-span-5 md:self-end" style={{ ["--d" as string]: "160ms" }}>
+          <div className="lede md:col-span-5 md:self-end">
             {lede}
           </div>
         )}
@@ -51,7 +52,7 @@ export function PageBanner({
 
 export function SectionHead({ eyebrow, title, children }: { eyebrow: string; title: string; children?: React.ReactNode }) {
   return (
-    <div className="grid gap-5 md:grid-cols-12 md:gap-8" data-reveal>
+    <div className="grid gap-5 md:grid-cols-12 md:gap-8">
       <div className="md:col-span-7">
         <p className="eyebrow">{eyebrow}</p>
         <h2 className="h2 mt-4">{title}</h2>
@@ -97,8 +98,8 @@ export function AllocationBar({ height = 18 }: { height?: number }) {
       {pods.map((p, i) => (
         <div
           key={p.id}
-          className="bar-grow"
-          style={{ width: `${p.target}%`, height, background: p.color, ["--d" as string]: `${200 + i * 120}ms` }}
+          className=""
+          style={{ width: `${p.target}%`, height, background: p.color }}
         />
       ))}
     </div>
@@ -211,8 +212,6 @@ export function ProcessTimeline() {
       {process.map((s, i) => (
         <li
           key={s.step}
-          data-reveal
-          style={{ ["--d" as string]: `${i * 80}ms` }}
           className="relative border-l border-blue/30 pb-10 pl-8 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pt-10"
         >
           <span
@@ -267,26 +266,12 @@ export function RoleAccordion() {
 
 /* ---------- Alumni ---------- */
 
-/**
- * Employer grid: six columns on desktop, two on mobile, marks no larger than 144 x 40.
- * Official original-color logo files have not been supplied yet, so each cell shows the firm name.
- * To add a logo, place the official file in public/logos/ and render it inside the cell at max-h-10 max-w-36.
- */
+/** Alumni employer logos in an interactive carousel, with the no-endorsement note. Logos live in public/logos/. */
 export function AlumniWall() {
   return (
     <div>
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius)] border border-rule bg-rule sm:grid-cols-3 lg:grid-cols-6">
-        {alumniFirms.map((f) => (
-          <li key={f} className="flex min-h-[88px] items-center justify-center bg-cream px-4 text-center md:min-h-[104px]">
-            <span className="max-w-36 font-serif text-[20px] leading-tight text-blue md:text-[22px]">{f}</span>
-          </li>
-        ))}
-        {/* Fill the last row so the grid reads as complete at three and six columns. */}
-        {Array.from({ length: (6 - (alumniFirms.length % 6)) % 6 }, (_, i) => (
-          <li key={`fill-${i}`} aria-hidden className="hidden bg-cream sm:block" />
-        ))}
-      </ul>
-      <p className="mt-5 max-w-3xl text-[13.5px] leading-relaxed text-muted">
+      <LogoCarousel />
+      <p className="mt-2 max-w-3xl text-[13.5px] leading-relaxed text-muted">
         Firms are listed to show where {site.parent.name} alumni work. Their names and marks belong to their owners, and
         listing them does not imply that any firm endorses or is affiliated with Zenith Capital.
       </p>
@@ -326,8 +311,6 @@ export function ContactRoutes() {
       {contacts.map((c, i) => (
         <div
           key={c.title}
-          data-reveal
-          style={{ ["--d" as string]: `${i * 80}ms` }}
           className="flex flex-col rounded-[var(--radius)] border border-rule bg-white/60 p-7 md:p-8"
         >
           <h3 className="text-[32px] leading-tight">{c.title}</h3>
@@ -350,7 +333,6 @@ export function PreviewCard({
   body,
   image,
   position = "50% 50%",
-  delay = 0,
 }: {
   href: string;
   eyebrow: string;
@@ -358,13 +340,10 @@ export function PreviewCard({
   body: string;
   image: StaticImageData;
   position?: string;
-  delay?: number;
 }) {
   return (
     <Link
       href={href}
-      data-reveal
-      style={{ ["--d" as string]: `${delay}ms` }}
       className="group flex flex-col no-underline"
     >
       <div className="art relative aspect-[16/9]">
